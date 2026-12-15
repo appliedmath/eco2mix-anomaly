@@ -30,32 +30,40 @@ Built by **Fatemeh Tayebi** and **Mina Nadaf** as the final project of the MLOps
 course (mentor: Kilyan Poilly, November 2026).
 
 **Together, in parallel:** Docker Compose services, MLflow tracking, DVC data
-versioning on DagsHub and the monitoring metrics. We built these parts together
-or in parallel; most versions in `main` were committed by Mina. Fatemeh's
-parallel Compose / MLflow / DVC implementation is on the branch `grid-anomaly`,
-her additions to `batch_dag` (live data, validate, drift) are listed below, and
-the 8 monitoring metrics were proposed by Fatemeh and implemented by Mina.
+versioning on DagsHub and the monitoring metrics. Most versions in `main` were
+committed by Mina; Fatemeh's parallel Compose / MLflow / DVC implementation is on
+the branch `grid-anomaly`, and the 8 monitoring metrics were proposed by Fatemeh
+and implemented by Mina.
 
-**Fatemeh Tayebi:** model and API half of Phase 1 (MSTL detector, baselines,
-reference events, FastAPI), the Postgres-backed MLflow server and the detector
-comparison in MLflow (`src/models/compare.py`), DVC pipeline (`dvc.yaml`), CI with
-GitHub Actions (ruff, pytest, Docker builds of the api, trainer and Airflow images,
-CI badge), API key security (`X-API-Key`); in Airflow, the `batch_dag` tasks for
-live RTE data, `validate` (rejected batches moved to `data/rejected/`) and
-Evidently drift (seasonal reference, input and prediction drift, rolling recall
-and false alarms per week); the Streamlit operator app (user and admin tabs,
-served behind NGINX), monitoring plan and ethics/security notes, the Phase 4
-README, the 12-page presentation app and defence slides, and the MLflow part of
-the presentation (tracking, comparison, registry and champion model).
-After the defence, Fatemeh continued the project in her own repository:
-[ftayebi/eco2mix-anomaly](https://github.com/ftayebi/eco2mix-anomaly).
+**Fatemeh Tayebi:**
+- Phase 1: model and API half (MSTL detector, baselines, reference events, FastAPI)
+- MLflow: detector comparison (`src/models/compare.py`), a Postgres-backed MLflow
+  server (branch `grid-anomaly`), and the MLflow part of the presentation
+  (tracking, comparison, registry, champion model)
+- DVC pipeline (`dvc.yaml`, branch `feature/dvc-pipeline`)
+- CI with GitHub Actions (ruff, pytest, Docker builds of the api, trainer and
+  Airflow images, CI badge)
+- API key security (`X-API-Key`)
+- Airflow: the `batch_dag` tasks for live RTE data, `validate` (rejected batches
+  moved to `data/rejected/`) and Evidently drift (seasonal reference, input and
+  prediction drift, rolling recall and false alarms per week), with their code
+  in `src/data` (about half of that folder)
+- Tests for her parts (about a third of the test code)
+- Streamlit operator app (user and admin tabs, behind NGINX), most of the
+  presentation app and the defence slides
+- Monitoring plan, ethics/security notes and the Phase 4 README sections
+- After the defence, Fatemeh continued the project in her own repository:
+  [ftayebi/eco2mix-anomaly](https://github.com/ftayebi/eco2mix-anomaly)
 
-**Mina Nadaf:** data half of Phase 1 (collection and processing), the Airflow DAG
-setup (`batch_dag`, `retrain_dag`, DockerOperator) and the API endpoints that
-start them (`POST /train`, `/predict`), the MLflow Model Registry with the
-promote-or-reject gate, the batch prediction pipeline, the Prometheus/Grafana
-stack with 4 dashboards and 9 alerts, the NGINX gateway with rate limits, and
-scaling with Kubernetes.
+**Mina Nadaf:**
+- Phase 1: data half (collection and processing)
+- Airflow DAG setup (`batch_dag`, `retrain_dag`, DockerOperator) and the API
+  endpoints that start them (`POST /train`, `/predict`)
+- MLflow Model Registry with the promote-or-reject gate; batch prediction pipeline
+- `/metrics` exporter; Prometheus/Grafana stack with 4 dashboards and 9 alerts
+- NGINX gateway with rate limits; scaling with Kubernetes
+- Makefile, most of the tests and the README; architecture, CI/CD strategy and
+  maintenance docs
 
 ## Architecture
 
